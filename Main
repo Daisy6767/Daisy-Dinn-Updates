@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daisy Dinn Updates</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:#f4f6fb;
+}
+
+header{
+    background:#2563eb;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.container{
+    max-width:800px;
+    margin:25px auto;
+    padding:20px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.card{
+    background:white;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+textarea,input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    font-size:16px;
+}
+
+#editor{
+    display:none;
+    margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Daisy Dinn Updates</h1>
+<p>Keep everyone updated!</p>
+</header>
+
+<div class="container">
+
+<button onclick="showEditor()">➕ New Post</button>
+
+<div id="editor">
+<input id="title" placeholder="Post title">
+<textarea id="content" rows="6" placeholder="What's new?"></textarea>
+<button onclick="savePost()">Publish</button>
+</div>
+
+<div id="posts"></div>
+
+</div>
+
+<script>
+
+let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+function showEditor(){
+    document.getElementById("editor").style.display="block";
+}
+
+function savePost(){
+
+    const title=document.getElementById("title").value;
+    const content=document.getElementById("content").value;
+
+    if(title==="" || content===""){
+        alert("Please complete both fields.");
+        return;
+    }
+
+    posts.unshift({
+        title,
+        content,
+        date:new Date().toLocaleString()
+    });
+
+    localStorage.setItem("posts",JSON.stringify(posts));
+
+    document.getElementById("title").value="";
+    document.getElementById("content").value="";
+
+    displayPosts();
+
+}
+
+function displayPosts(){
+
+    const container=document.getElementById("posts");
+    container.innerHTML="";
+
+    posts.forEach(post=>{
+
+        container.innerHTML+=`
+        <div class="card">
+            <h2>${post.title}</h2>
+            <small>${post.date}</small>
+            <p>${post.content.replace(/\n/g,"<br>")}</p>
+        </div>
+        `;
+
+    });
+
+}
+
+displayPosts();
+
+</script>
+
+</body>
+</html>
